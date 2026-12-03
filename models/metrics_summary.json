@@ -1,0 +1,582 @@
+{
+  "dataset": {
+    "n_shipments": 300000,
+    "n_scans": 1500000,
+    "n_hubs": 12,
+    "n_routes": 48,
+    "n_vehicles": 240,
+    "overall_late_rate": 0.25444,
+    "train_rows": 174403,
+    "val_rows": 58590,
+    "test_rows": 67007,
+    "train_late_rate": 0.26168127841837585,
+    "val_late_rate": 0.26514763611537806,
+    "test_late_rate": 0.226230095363171,
+    "corrupted_tz_label_rate": 0.03253,
+    "offline_scan_rate": 0.06998933333333333
+  },
+  "cv_results": [
+    {
+      "Model": "Baseline (Ops Rule)",
+      "CV_Recall@P70": 0.48821412413879783,
+      "CV_PR_AUC": 0.6691457820714335,
+      "CV_ROC_AUC": 0.8204801946218486,
+      "CV_Time_s": 0.6
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV_Recall@P70": 0.8382594217478307,
+      "CV_PR_AUC": 0.8665063030358695,
+      "CV_ROC_AUC": 0.9283455132609404,
+      "CV_Time_s": 8.8
+    },
+    {
+      "Model": "Random Forest",
+      "CV_Recall@P70": 0.8136728889962972,
+      "CV_PR_AUC": 0.846590155536281,
+      "CV_ROC_AUC": 0.9203540838105546,
+      "CV_Time_s": 63.7
+    },
+    {
+      "Model": "LightGBM (Base)",
+      "CV_Recall@P70": 0.8561838648963788,
+      "CV_PR_AUC": 0.8779346983014977,
+      "CV_ROC_AUC": 0.9329451080363977,
+      "CV_Time_s": 13.9
+    }
+  ],
+  "eval_results": [
+    {
+      "Model": "Baseline (Ops Rule)",
+      "Val_Recall@P70": 0.41635017701963306,
+      "Test_Recall@P70": 0.3281878751896563,
+      "Val_PR_AUC": 0.6475512263259828,
+      "Test_PR_AUC": 0.6178079483822149,
+      "Test_ROC_AUC": 0.8392805567419546,
+      "Test_Brier": 0.12594984610556617,
+      "Test_NetSavings_Lakhs": 9.90975,
+      "Latency_ms_10k": 1.7
+    },
+    {
+      "Model": "Logistic Regression",
+      "Val_Recall@P70": 0.8144834245252656,
+      "Test_Recall@P70": 0.8088924071508675,
+      "Val_PR_AUC": 0.8563604690168786,
+      "Test_PR_AUC": 0.848263747857766,
+      "Test_ROC_AUC": 0.9379420655071569,
+      "Test_Brier": 0.07834147528442159,
+      "Test_NetSavings_Lakhs": 18.68095,
+      "Latency_ms_10k": 32.0
+    },
+    {
+      "Model": "Random Forest",
+      "Val_Recall@P70": 0.8296749275828774,
+      "Test_Recall@P70": 0.7991951975723992,
+      "Val_PR_AUC": 0.8555709068231084,
+      "Test_PR_AUC": 0.8412586066351098,
+      "Test_ROC_AUC": 0.9335320915886623,
+      "Test_Brier": 0.08307584640765885,
+      "Test_NetSavings_Lakhs": 18.3218,
+      "Latency_ms_10k": 147.9
+    },
+    {
+      "Model": "LightGBM (Tuned)",
+      "Val_Recall@P70": 0.8628258770518185,
+      "Test_Recall@P70": 0.8264397387690481,
+      "Val_PR_AUC": 0.8815311605354275,
+      "Test_PR_AUC": 0.8559540877972961,
+      "Test_ROC_AUC": 0.9414587184210278,
+      "Test_Brier": 0.07521030157853927,
+      "Test_NetSavings_Lakhs": 19.0013,
+      "Latency_ms_10k": 218.4
+    }
+  ],
+  "success_checks": {
+    "lift_pr_auc_pct": 38.546952987362516,
+    "lift_recall_p70_pct": 151.81909547738692,
+    "val_test_gap_pr_auc_pct": 2.9014371678700814,
+    "val_test_gap_recall_p70_pct": 4.217089363047133,
+    "bootstrap_pr_auc_ci": [
+      0.8519199340770701,
+      0.8606398297134681
+    ],
+    "bootstrap_rec_p70_ci": [
+      0.8173224959740003,
+      0.8359240432072974
+    ]
+  },
+  "calibration": {
+    "test_brier_raw": 0.07521030157853927,
+    "test_brier_cal": 0.07519911357769733,
+    "test_ece_raw": 0.010431955740174867,
+    "test_ece_cal": 0.010889142141936859,
+    "ops_threshold_cal": 0.25
+  },
+  "psi": [
+    {
+      "Feature": "hub_load_to_capacity_ratio",
+      "PSI_Train_to_Val": 0.10727425189757188,
+      "PSI_Train_to_Test": 0.79866326900545
+    },
+    {
+      "Feature": "origin_dwell_to_sla_ratio",
+      "PSI_Train_to_Val": 0.010089062803427098,
+      "PSI_Train_to_Test": 0.1822462664188514
+    },
+    {
+      "Feature": "sla_buffer_ratio",
+      "PSI_Train_to_Val": 0.00023041562154759853,
+      "PSI_Train_to_Test": 0.00036930740944977864
+    },
+    {
+      "Feature": "origin_dwell_hrs",
+      "PSI_Train_to_Val": 0.01469579251162479,
+      "PSI_Train_to_Test": 0.2550973736300324
+    },
+    {
+      "Feature": "daily_rainfall_mm",
+      "PSI_Train_to_Val": 3.2797843298639897,
+      "PSI_Train_to_Test": 1.8692014759041085
+    },
+    {
+      "Feature": "Predicted_Score_Val_to_Test",
+      "PSI_Train_to_Val": 0.0,
+      "PSI_Train_to_Test": 0.014418480501262924
+    }
+  ],
+  "fairness": [
+    {
+      "Group_Type": "dest_region",
+      "Subgroup": "Central Suburbs",
+      "Count": 11642,
+      "Late_Rate": 0.22315753306991926,
+      "ROC_AUC": 0.9345951824269272,
+      "PR_AUC": 0.8274767716612828,
+      "Precision@Thr": 0.6667694204685574,
+      "Recall@Thr": 0.8325635103926097,
+      "FNR": 0.1674364896073903,
+      "ECE": 0.013440135597141764
+    },
+    {
+      "Group_Type": "dest_region",
+      "Subgroup": "Navi Mumbai",
+      "Count": 10972,
+      "Late_Rate": 0.23131607728764128,
+      "ROC_AUC": 0.9441740699069192,
+      "PR_AUC": 0.8603603306153355,
+      "Precision@Thr": 0.6841940532081378,
+      "Recall@Thr": 0.8613081166272656,
+      "FNR": 0.13869188337273444,
+      "ECE": 0.008246149104361621
+    },
+    {
+      "Group_Type": "dest_region",
+      "Subgroup": "Outer MMR",
+      "Count": 6492,
+      "Late_Rate": 0.16250770178681453,
+      "ROC_AUC": 0.9568825852701387,
+      "PR_AUC": 0.8385596699324229,
+      "Precision@Thr": 0.6609792284866469,
+      "Recall@Thr": 0.8445497630331753,
+      "FNR": 0.15545023696682464,
+      "ECE": 0.008707174392054602
+    },
+    {
+      "Group_Type": "dest_region",
+      "Subgroup": "South Mumbai",
+      "Count": 12191,
+      "Late_Rate": 0.22508407841850545,
+      "ROC_AUC": 0.9485606325731308,
+      "PR_AUC": 0.8658801275526495,
+      "Precision@Thr": 0.6865102639296188,
+      "Recall@Thr": 0.853134110787172,
+      "FNR": 0.14686588921282798,
+      "ECE": 0.010091071667923321
+    },
+    {
+      "Group_Type": "dest_region",
+      "Subgroup": "Thane-Bhiwandi",
+      "Count": 9473,
+      "Late_Rate": 0.19339174495935818,
+      "ROC_AUC": 0.9381081804720455,
+      "PR_AUC": 0.8117436453225532,
+      "Precision@Thr": 0.6393372982158029,
+      "Recall@Thr": 0.8215065502183406,
+      "FNR": 0.1784934497816594,
+      "ECE": 0.009495701482690173
+    },
+    {
+      "Group_Type": "dest_region",
+      "Subgroup": "Western Suburbs",
+      "Count": 16237,
+      "Late_Rate": 0.27049331773110796,
+      "ROC_AUC": 0.9329272840369036,
+      "PR_AUC": 0.8655727370974113,
+      "Precision@Thr": 0.670304114490161,
+      "Recall@Thr": 0.8531420765027322,
+      "FNR": 0.14685792349726776,
+      "ECE": 0.01612733766532462
+    },
+    {
+      "Group_Type": "customer_tier",
+      "Subgroup": "B2B_Marketplace",
+      "Count": 6808,
+      "Late_Rate": 0.238689776733255,
+      "ROC_AUC": 0.8744067439409906,
+      "PR_AUC": 0.6942560599248422,
+      "Precision@Thr": 0.5593667546174143,
+      "Recall@Thr": 0.7827692307692308,
+      "FNR": 0.21723076923076923,
+      "ECE": 0.013085571959196022
+    },
+    {
+      "Group_Type": "customer_tier",
+      "Subgroup": "COD_Economy",
+      "Count": 15542,
+      "Late_Rate": 0.02103976322223652,
+      "ROC_AUC": 0.9030218247926509,
+      "PR_AUC": 0.251311719882738,
+      "Precision@Thr": 0.3826086956521739,
+      "Recall@Thr": 0.2691131498470948,
+      "FNR": 0.7308868501529052,
+      "ECE": 0.004699911579984712
+    },
+    {
+      "Group_Type": "customer_tier",
+      "Subgroup": "Express_Prime",
+      "Count": 14667,
+      "Late_Rate": 0.6755982818572305,
+      "ROC_AUC": 0.8914124735174155,
+      "PR_AUC": 0.941746067395821,
+      "Precision@Thr": 0.7786657967705105,
+      "Recall@Thr": 0.9635684731052578,
+      "FNR": 0.036431526894742154,
+      "ECE": 0.02061987524425574
+    },
+    {
+      "Group_Type": "customer_tier",
+      "Subgroup": "Standard",
+      "Count": 29990,
+      "Late_Rate": 0.10996998999666556,
+      "ROC_AUC": 0.8722045848439131,
+      "PR_AUC": 0.509848057714914,
+      "Precision@Thr": 0.44,
+      "Recall@Thr": 0.583687083080655,
+      "FNR": 0.4163129169193451,
+      "ECE": 0.0130873726519142
+    }
+  ],
+  "top10_shap": {
+    "remaining_sla_after_sort_hrs": 1.4331904569959641,
+    "daily_rainfall_mm": 0.8004935043551502,
+    "sort_out_hour_ist": 0.41441012819483103,
+    "sla_buffer_ratio": 0.40709437215501876,
+    "route_id_te": 0.3163000850059236,
+    "pre_cutoff_elapsed_hrs": 0.23249814423720255,
+    "customer_tier": 0.21236886283035586,
+    "nominal_transit_hrs": 0.15857875706912544,
+    "hub_load_to_capacity_ratio": 0.13218542586392948,
+    "origin_dwell_to_sla_ratio": 0.1244063098333555
+  },
+  "hub_priority": [
+    {
+      "origin_hub_id": "HUB01",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "origin_region": "Thane-Bhiwandi",
+      "origin_daily_cap": 460,
+      "total_shipments": 24978,
+      "actual_late_count": 7854,
+      "actual_late_rate": 0.3144367042997838,
+      "avg_load_ratio": 1.5093920040940374,
+      "avg_origin_dwell_hrs": 2.7712064060817965,
+      "early_caught_late": 6977,
+      "pct_of_network_lates": 51.81080546210172,
+      "estimated_monthly_savings_lakhs": 12.90745
+    },
+    {
+      "origin_hub_id": "HUB02",
+      "origin_hub_name": "Andheri East Hub",
+      "origin_region": "Western Suburbs",
+      "origin_daily_cap": 360,
+      "total_shipments": 16537,
+      "actual_late_count": 3974,
+      "actual_late_rate": 0.24030960875612264,
+      "avg_load_ratio": 1.2791570081903878,
+      "avg_origin_dwell_hrs": 1.9558853379290884,
+      "early_caught_late": 3275,
+      "pct_of_network_lates": 26.215449567913453,
+      "estimated_monthly_savings_lakhs": 6.05875
+    },
+    {
+      "origin_hub_id": "HUB03",
+      "origin_hub_name": "Navi Mumbai Turbhe Hub",
+      "origin_region": "Navi Mumbai",
+      "origin_daily_cap": 350,
+      "total_shipments": 11399,
+      "actual_late_count": 1394,
+      "actual_late_rate": 0.12229142907272568,
+      "avg_load_ratio": 0.9060649430401162,
+      "avg_origin_dwell_hrs": 1.283691868682438,
+      "early_caught_late": 1067,
+      "pct_of_network_lates": 9.195857246520218,
+      "estimated_monthly_savings_lakhs": 1.97395
+    },
+    {
+      "origin_hub_id": "HUB11",
+      "origin_hub_name": "Kurla Central Sort",
+      "origin_region": "Central Suburbs",
+      "origin_daily_cap": 310,
+      "total_shipments": 3450,
+      "actual_late_count": 923,
+      "actual_late_rate": 0.26753623188405795,
+      "avg_load_ratio": 0.3092314165497896,
+      "avg_origin_dwell_hrs": 1.5550643317230275,
+      "early_caught_late": 776,
+      "pct_of_network_lates": 6.088792136684478,
+      "estimated_monthly_savings_lakhs": 1.4356
+    },
+    {
+      "origin_hub_id": "HUB06",
+      "origin_hub_name": "Goregaon Express Hub",
+      "origin_region": "Western Suburbs",
+      "origin_daily_cap": 150,
+      "total_shipments": 1383,
+      "actual_late_count": 192,
+      "actual_late_rate": 0.13882863340563992,
+      "avg_load_ratio": 0.25544468546637744,
+      "avg_origin_dwell_hrs": 1.2592472081626094,
+      "early_caught_late": 149,
+      "pct_of_network_lates": 1.2665743122897288,
+      "estimated_monthly_savings_lakhs": 0.27565
+    },
+    {
+      "origin_hub_id": "HUB05",
+      "origin_hub_name": "South Mumbai Parel Hub",
+      "origin_region": "South Mumbai",
+      "origin_daily_cap": 130,
+      "total_shipments": 1334,
+      "actual_late_count": 185,
+      "actual_late_rate": 0.1386806596701649,
+      "avg_load_ratio": 0.28253373313343333,
+      "avg_origin_dwell_hrs": 1.4530109945027485,
+      "early_caught_late": 141,
+      "pct_of_network_lates": 1.2203971238208327,
+      "estimated_monthly_savings_lakhs": 0.26085
+    },
+    {
+      "origin_hub_id": "HUB10",
+      "origin_hub_name": "Borivali North Hub",
+      "origin_region": "Western Suburbs",
+      "origin_daily_cap": 140,
+      "total_shipments": 1354,
+      "actual_late_count": 148,
+      "actual_late_rate": 0.10930576070901034,
+      "avg_load_ratio": 0.267920447351762,
+      "avg_origin_dwell_hrs": 1.2963314459215494,
+      "early_caught_late": 103,
+      "pct_of_network_lates": 0.976317699056666,
+      "estimated_monthly_savings_lakhs": 0.19055
+    },
+    {
+      "origin_hub_id": "HUB04",
+      "origin_hub_name": "Thane West Hub",
+      "origin_region": "Thane-Bhiwandi",
+      "origin_daily_cap": 160,
+      "total_shipments": 1331,
+      "actual_late_count": 138,
+      "actual_late_rate": 0.10368144252441773,
+      "avg_load_ratio": 0.2312077385424493,
+      "avg_origin_dwell_hrs": 1.2911282243926872,
+      "early_caught_late": 103,
+      "pct_of_network_lates": 0.9103502869582426,
+      "estimated_monthly_savings_lakhs": 0.19055
+    },
+    {
+      "origin_hub_id": "HUB12",
+      "origin_hub_name": "Colaba-Fort Dispatch",
+      "origin_region": "South Mumbai",
+      "origin_daily_cap": 100,
+      "total_shipments": 1330,
+      "actual_late_count": 92,
+      "actual_late_rate": 0.06917293233082707,
+      "avg_load_ratio": 0.3668045112781955,
+      "avg_origin_dwell_hrs": 1.388033625730994,
+      "early_caught_late": 68,
+      "pct_of_network_lates": 0.6069001913054951,
+      "estimated_monthly_savings_lakhs": 0.1258
+    },
+    {
+      "origin_hub_id": "HUB07",
+      "origin_hub_name": "Chembur East Hub",
+      "origin_region": "Central Suburbs",
+      "origin_daily_cap": 130,
+      "total_shipments": 1243,
+      "actual_late_count": 90,
+      "actual_late_rate": 0.07240547063555913,
+      "avg_load_ratio": 0.26427996781979085,
+      "avg_origin_dwell_hrs": 1.248433673013319,
+      "early_caught_late": 63,
+      "pct_of_network_lates": 0.5937067088858103,
+      "estimated_monthly_savings_lakhs": 0.11655
+    },
+    {
+      "origin_hub_id": "HUB08",
+      "origin_hub_name": "Palghar-Vasai Outer Hub",
+      "origin_region": "Outer MMR",
+      "origin_daily_cap": 110,
+      "total_shipments": 1341,
+      "actual_late_count": 89,
+      "actual_late_rate": 0.06636838180462341,
+      "avg_load_ratio": 0.3404108196054505,
+      "avg_origin_dwell_hrs": 1.4398208219405089,
+      "early_caught_late": 64,
+      "pct_of_network_lates": 0.5871099676759681,
+      "estimated_monthly_savings_lakhs": 0.1184
+    },
+    {
+      "origin_hub_id": "HUB09",
+      "origin_hub_name": "Panvel Gateway",
+      "origin_region": "Navi Mumbai",
+      "origin_daily_cap": 120,
+      "total_shipments": 1327,
+      "actual_late_count": 80,
+      "actual_late_rate": 0.06028636021100226,
+      "avg_load_ratio": 0.3062421502135142,
+      "avg_origin_dwell_hrs": 1.2241718998576572,
+      "early_caught_late": 47,
+      "pct_of_network_lates": 0.5277392967873871,
+      "estimated_monthly_savings_lakhs": 0.08695
+    }
+  ],
+  "top10_routes": [
+    {
+      "route_id": "RT-001",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Andheri East Hub",
+      "distance_km": 38.35,
+      "nominal_transit_hrs": 3.76,
+      "shipments": 2257,
+      "late_count": 1032,
+      "late_rate": 0.4572441293752769,
+      "avg_sla_buffer": 4.091808902118023
+    },
+    {
+      "route_id": "RT-026",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "South Mumbai Parel Hub",
+      "distance_km": 55.86,
+      "nominal_transit_hrs": 4.65,
+      "shipments": 2255,
+      "late_count": 870,
+      "late_rate": 0.3858093126385809,
+      "avg_sla_buffer": 3.765413987766466
+    },
+    {
+      "route_id": "RT-025",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Navi Mumbai Turbhe Hub",
+      "distance_km": 33.27,
+      "nominal_transit_hrs": 3.1,
+      "shipments": 2290,
+      "late_count": 866,
+      "late_rate": 0.37816593886462885,
+      "avg_sla_buffer": 4.461888998450486
+    },
+    {
+      "route_id": "RT-031",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Borivali North Hub",
+      "distance_km": 30.28,
+      "nominal_transit_hrs": 3.25,
+      "shipments": 2250,
+      "late_count": 770,
+      "late_rate": 0.3422222222222222,
+      "avg_sla_buffer": 4.3479730294396965
+    },
+    {
+      "route_id": "RT-002",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Thane West Hub",
+      "distance_km": 14.74,
+      "nominal_transit_hrs": 2.45,
+      "shipments": 2233,
+      "late_count": 768,
+      "late_rate": 0.34393193013882667,
+      "avg_sla_buffer": 5.070963023214958
+    },
+    {
+      "route_id": "RT-027",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Goregaon Express Hub",
+      "distance_km": 35.09,
+      "nominal_transit_hrs": 3.43,
+      "shipments": 2352,
+      "late_count": 714,
+      "late_rate": 0.30357142857142855,
+      "avg_sla_buffer": 4.272069349686749
+    },
+    {
+      "route_id": "RT-033",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Colaba-Fort Dispatch",
+      "distance_km": 70.1,
+      "nominal_transit_hrs": 5.1,
+      "shipments": 2256,
+      "late_count": 642,
+      "late_rate": 0.2845744680851064,
+      "avg_sla_buffer": 3.5984504647012474
+    },
+    {
+      "route_id": "RT-041",
+      "origin_hub_name": "Andheri East Hub",
+      "dest_hub_name": "Kurla Central Sort",
+      "distance_km": 6.98,
+      "nominal_transit_hrs": 1.72,
+      "shipments": 1470,
+      "late_count": 622,
+      "late_rate": 0.4231292517006803,
+      "avg_sla_buffer": 6.235718130921619
+    },
+    {
+      "route_id": "RT-029",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Palghar-Vasai Outer Hub",
+      "distance_km": 36.4,
+      "nominal_transit_hrs": 3.6,
+      "shipments": 2218,
+      "late_count": 617,
+      "late_rate": 0.2781785392245266,
+      "avg_sla_buffer": 4.16996846090906
+    },
+    {
+      "route_id": "RT-030",
+      "origin_hub_name": "Bhiwandi North Gateway",
+      "dest_hub_name": "Panvel Gateway",
+      "distance_km": 48.23,
+      "nominal_transit_hrs": 4.19,
+      "shipments": 2237,
+      "late_count": 583,
+      "late_rate": 0.26061689763075546,
+      "avg_sla_buffer": 3.913087336752363
+    }
+  ],
+  "wrong_prediction": {
+    "shipment_id": "SHP-0258626",
+    "route_id": "RT-039",
+    "origin_hub": "Andheri East Hub",
+    "dest_hub": "Panvel Gateway",
+    "customer_tier": "Standard",
+    "is_cod": 0,
+    "pred_prob_cal": 0.004694835680751174,
+    "actual_delay_hrs": 1.198,
+    "promised_sla_hrs": 16.05,
+    "nominal_transit_hrs": 3.81,
+    "sla_buffer_ratio": 4.212598425196851,
+    "origin_dwell_hrs": 1.7825,
+    "hub_load_to_capacity_ratio": 1.3722222222222222,
+    "linehaul_actual_hrs": 6.735,
+    "dest_hub_dwell_hrs": 3.236,
+    "last_mile_ofd_attempts": 2,
+    "delay_reason_code": "LINEHAUL_TRAFFIC_WEATHER"
+  }
+}
